@@ -1,0 +1,54 @@
+@startuml
+title Object Diagram — Inventory Loaded (Initial)
+
+' --- VendingMachine object ---
+object vm as "VendingMachine" {
+  currentState = IdleState
+  moneyInserted = 0
+}
+
+' --- Snacks inside machine ---
+object coke {
+  name = "Coke"
+  price = 1.50
+  quantity = 5
+}
+
+object pepsi {
+  name = "Pepsi"
+  price = 1.50
+  quantity = 4
+}
+
+object cheetos {
+  name = "Cheetos"
+  price = 2.00
+  quantity = 3
+}
+
+object doritos {
+  name = "Doritos"
+  price = 2.00
+  quantity = 3
+}
+
+object kitkat {
+  name = "KitKat"
+  price = 1.25
+  quantity = 2
+}
+
+object snickers {
+  name = "Snickers"
+  price = 1.25
+  quantity = 1
+}
+
+vm --> coke
+vm --> pepsi
+vm --> cheetos
+vm --> doritos
+vm --> kitkat
+vm --> snickers
+
+@enduml

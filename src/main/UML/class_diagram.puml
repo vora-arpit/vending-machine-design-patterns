@@ -1,0 +1,154 @@
+@startuml
+
+' ---------- Packages ----------
+package "com.vending.model" {
+  class Snack {
+    - name: String
+    - price: double
+    - quantity: int
+    + Snack(name:String, price:double, quantity:int)
+    + getName():String
+    + getPrice():double
+    + getQuantity():int
+    + isAvailable():boolean
+    + decrement():void
+    + toString():String
+  }
+}
+
+package "com.vending.handler" {
+  interface SnackDispenseHandler {
+    + handle(snacks:Map<String,Snack>, requestedName:String):boolean
+  }
+
+  abstract class AbstractDispenseHandler {
+    - next:SnackDispenseHandler
+    + AbstractDispenseHandler(next: SnackDispenseHandler)
+    + handle(snacks:Map<String,Snack>, requestedName:String):boolean
+    # canHandle(snacks:Map<String,Snack>, requestedName:String):boolean
+    # process(snack:Snack):boolean
+  }
+
+  class CokeHandler {
+    + CokeHandler(next: SnackDispenseHandler)
+    # canHandle(snacks, requestedName)
+    # process(snack)
+  }
+  class PepsiHandler {
+    + PepsiHandler(next: SnackDispenseHandler)
+    # canHandle(...)
+    # process(...)
+  }
+  class CheetosHandler {
+    + CheetosHandler(next: SnackDispenseHandler)
+    # canHandle(...)
+    # process(...)
+  }
+  class DoritosHandler {
+    + DoritosHandler(next: SnackDispenseHandler)
+    # canHandle(...)
+    # process(...)
+  }
+  class KitKatHandler {
+    + KitKatHandler(next: SnackDispenseHandler)
+    # canHandle(...)
+    # process(...)
+  }
+  class SnickersHandler {
+    + SnickersHandler(next: SnackDispenseHandler)
+    # canHandle(...)
+    # process(...)
+  }
+}
+
+package "com.vending.machine" {
+  interface State {
+    + selectSnack(snackName:String):void
+    + insertMoney(amount:double):void
+    + dispenseSnack():void
+    + getName():String
+  }
+
+  class IdleState {
+    - machine: VendingMachine
+    + IdleState(machine:VendingMachine)
+    + selectSnack(snackName:String):void
+    + insertMoney(amount:double):void
+    + dispenseSnack():void
+    + getName():String
+  }
+
+  class WaitingForMoneyState {
+    - machine: VendingMachine
+    + WaitingForMoneyState(machine:VendingMachine)
+    + selectSnack(snackName:String):void
+    + insertMoney(amount:double):void
+    + dispenseSnack():void
+    + getName():String
+  }
+
+  class DispensingState {
+    - machine: VendingMachine
+    + DispensingState(machine:VendingMachine)
+    + selectSnack(snackName:String):void
+    + insertMoney(amount:double):void
+    + dispenseSnack():void
+    + getName():String
+  }
+
+  class OutOfStockState {
+    - machine: VendingMachine
+    + OutOfStockState(machine:VendingMachine)
+    + selectSnack(snackName:String):void
+    + insertMoney(amount:double):void
+    + dispenseSnack():void
+    + getName():String
+  }
+
+  class VendingMachine {
+    - snacks: Map<String, Snack>
+    - state: State
+    - selectedSnack: String
+    - insertedMoney: double
+    - handlerChain: SnackDispenseHandler
+    + VendingMachine(handlerChain:SnackDispenseHandler)
+    + addSnack(snack:Snack):void
+    + isSnackAvailable(name:String):boolean
+    + getSnackPrice(name:String):double
+    + getSnack(name:String):Snack
+    + setState(state:State):void
+    + getSelectedSnack():String
+    + setSelectedSnack(name:String):void
+    + getInsertedMoney():double
+    + addInsertedMoney(amount:double):void
+    + resetForNextCustomer():void
+    + performDispense():void
+    + selectSnack(name:String):void
+    + insertMoney(amount:double):void
+    + dispenseSnack():void
+    + printInventory():void
+  }
+}
+
+' ---------- Inheritance ----------
+IdleState ..|> State
+WaitingForMoneyState ..|> State
+DispensingState ..|> State
+OutOfStockState ..|> State
+
+AbstractDispenseHandler ..|> SnackDispenseHandler
+CokeHandler --|> AbstractDispenseHandler
+PepsiHandler --|> AbstractDispenseHandler
+CheetosHandler --|> AbstractDispenseHandler
+DoritosHandler --|> AbstractDispenseHandler
+KitKatHandler --|> AbstractDispenseHandler
+SnickersHandler --|> AbstractDispenseHandler
+
+' ---------- Associations ----------
+VendingMachine "1" *-- "0..*" com.vending.model.Snack : inventory >
+VendingMachine --> "1" State : currentState >
+VendingMachine --> "1" com.vending.handler.SnackDispenseHandler : handlerChain >
+
+AbstractDispenseHandler --> "0..1" AbstractDispenseHandler : next >
+
+@enduml

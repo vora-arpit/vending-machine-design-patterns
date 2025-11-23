@@ -1,0 +1,23 @@
+@startuml
+title Object Diagram — After Selecting Snickers & Inserting Money
+
+object vm as "VendingMachine" {
+  currentState = DispensingState
+  moneyInserted = 2.00
+  selectedSnack = Snickers
+}
+
+object snickers {
+  name = "Snickers"
+  price = 1.25
+  quantity = 1  ' still 1 before dispensing
+}
+
+object dispenseHandler as "SnickersHandler" {
+  next = null
+}
+
+vm --> snickers
+vm --> dispenseHandler
+
+@enduml
